@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Student Monitor - Options</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 20px; max-width: 480px; }
+      label { display: block; margin-bottom: 8px; }
+      input[type=url] { width: 100%; padding: 6px; box-sizing: border-box; }
+      .account { margin: 16px 0; padding: 10px; background: #f4f4f4; border-radius: 4px; }
+      button { padding: 6px 12px; }
+      #status { margin-top: 12px; color: #060; }
+    </style>
+  </head>
+  <body>
+    <h1>Options</h1>
+    <form id="form">
+      <label>Backend URL
+        <input id="backendUrl" type="url" placeholder="http://localhost:8000">
+      </label>
+      <button type="submit">Save backend URL</button>
+    </form>
+
+    <div class="account">
+      <div id="accountInfo">Not signed in.</div>
+      <button id="signIn">Sign in with Google</button>
+      <button id="signOut" style="display:none">Sign out</button>
+    </div>
+
+    <div id="status"></div>
+    <script src="options.js"></script>
+  </body>
+</html>

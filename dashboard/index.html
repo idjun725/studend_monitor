@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Teacher Dashboard - Prototype</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 20px; max-width: 960px; }
+      h1 { margin-bottom: 4px; }
+      .toolbar { margin: 12px 0; }
+      .toolbar input { width: 320px; padding: 6px; }
+      .panel { border: 1px solid #ddd; border-radius: 6px; padding: 12px; margin: 14px 0; }
+      .panel h2 { margin-top: 0; font-size: 16px; }
+      .student { margin-bottom: 14px; }
+      .student h3 { margin: 6px 0; font-size: 14px; }
+      .event { font-size: 90%; color: #333; padding: 2px 0; }
+      .alert { padding: 6px 8px; margin: 4px 0; background: #ffecec; border-left: 4px solid #c33; font-size: 90%; }
+      .alert .pattern { color: #c33; font-weight: bold; }
+      #blocklist { width: 100%; height: 120px; font-family: monospace; box-sizing: border-box; }
+      button { padding: 6px 12px; }
+      .muted { color: #888; font-size: 88%; }
+    </style>
+  </head>
+  <body>
+    <h1>Teacher Dashboard (Prototype)</h1>
+    <p class="muted">실시간 알림은 Firestore에서 직접 구독합니다. 학생 활동/차단 목록은 백엔드 API 호출입니다.</p>
+
+    <div class="toolbar">
+      Backend URL:
+      <input id="backendUrl" value="http://localhost:8000">
+      <button id="refresh">Refresh students</button>
+    </div>
+
+    <div class="panel">
+      <h2>차단 URL 패턴 (한 줄에 하나, 대소문자 무시 부분일치)</h2>
+      <textarea id="blocklist" placeholder="예:&#10;youtube.com&#10;facebook.com"></textarea>
+      <div>
+        <button id="saveBlocklist">Save blocklist</button>
+        <span id="blocklistStatus" class="muted"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>실시간 알림 (최근 50건)</h2>
+      <div id="alerts"><p class="muted">Firebase 구성을 app.js에 입력하면 알림이 표시됩니다.</p></div>
+    </div>
+
+    <div class="panel">
+      <h2>학생별 최근 활동</h2>
+      <div id="list"></div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

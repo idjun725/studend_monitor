@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Student Monitor Prototype",
+  "version": "0.2",
+  "description": "Reports active tab URL to a prototype backend for teacher monitoring",
+  "permissions": ["tabs", "storage", "activeTab", "identity"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html",
+  "oauth2": {
+    "client_id": "324049540864-0g016d25b58plnl8a27mb74dh8ui8b8k.apps.googleusercontent.com",
+    "scopes": ["openid", "email", "profile"]
+  }
+}
